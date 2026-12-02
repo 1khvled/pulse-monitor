@@ -1,0 +1,20 @@
+name: build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        shell: pwsh
+        run: |
+          $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          & $csc /nologo /target:winexe /optimize+ /out:Pulse.exe /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll src\Pulse.cs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pulse
+          path: Pulse.exe

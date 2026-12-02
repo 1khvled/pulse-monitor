@@ -1,0 +1,5 @@
+Pulse.exe
+bin/
+obj/
+.vs/
+*.user
